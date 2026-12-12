@@ -1,0 +1,59 @@
+AMAZON REVIEW - OPTION 1 (about 200 words, recommended)
+
+
+Headline:
+Works fine as an aquarium water level switch, and you can power it two ways
+
+
+Body:
+Bought this for a low-water alarm on my fish tank instead of soil. The fork probe plugs into the two-pin terminal with the cable that comes in the box, and the module talks to an ESP32-S3 SuperMini over three jumper wires.
+
+There are two ways to wire the power, and the difference matters.
+
+Option A, the simple one. VCC to 3V3, GND to GND, DO to GPIO4, AO left disconnected. The module is powered all the time. Water drops below the tips, the output flips, the board picks it up. Three weeks in, no false triggers.
+
+Option B, the one I actually run. VCC goes to GPIO6 instead of 3V3. My firmware pulls GPIO6 high for about 150 ms, takes a reading, then cuts power again. The probe sits dead the rest of the time. Nickel plated strips go black from DC electrolysis when they are powered 24/7, and the contact resistance creeps up after a few months. Cutting power between readings fixes that. I read it once an hour.
+
+The firmware checks on boot which of the two ways it is wired, so moving between A and B later is one wire and a reset. Nothing to reflash, nothing to reconfigure.
+
+One warning about the listing. The pinout photo is backwards. It shows VCC at the top, but my board has AO at the top and VCC at the bottom. I checked the silkscreen with a magnifier before powering up. Follow the photo and you will put 3.3V into the DO output.
+
+Honestly I do not think whoever wrote this listing ever checked whether those pictures were correct. Looks like they just made them with AI and uploaded them without opening a real board. The module itself is fine. The diagram is not.
+
+The trim pot is a bit touchy but it holds once you find the switch point. Good value.
+
+
+
+
+AMAZON REVIEW - OPTION 2 (about 110 words)
+
+
+Headline:
+Works, but ignore the pinout photo and watch how you power it
+
+
+Body:
+Using it as an aquarium water level switch with an ESP32-S3. Two ways to power it.
+
+Always on: VCC to 3V3, GND to GND, DO to GPIO4, AO left open. Simple, works, no false alarms so far.
+
+Switched: VCC to GPIO6. My firmware powers the module for 150 ms, reads it, then cuts it. The probe is off the rest of the time, so the nickel strips do not blacken from electrolysis. That is what I run, once an hour.
+
+Firmware works out which one you wired at boot, so switching between them later is just moving one wire.
+
+The pinout picture in the listing is backwards. Mine has AO on top and VCC on the bottom. Whoever put that diagram together clearly never looked at the actual board. Probably just AI and upload. Trust the silkscreen, not the photo.
+
+
+
+
+AMAZON REVIEW - OPTION 3 (about 65 words, shortest)
+
+
+Headline:
+Good little module, two ways to power it
+
+
+Body:
+Bought it for a fish tank water level alarm. VCC to 3V3, GND to GND, DO to GPIO4 works fine. Better: put VCC on a spare GPIO and power it only while you take a reading, so the nickel strips do not corrode from being energized 24/7. My firmware detects which of the two you wired at boot, so swapping later is one wire.
+
+Just do not trust the pinout diagram in the listing, it is upside down. I doubt anyone checked those pictures before uploading them. Check the white print on the board instead.

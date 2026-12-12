@@ -1,0 +1,28 @@
+# PlatformIO 构建产物（95 MB，不需要提交）
+.pio/
+.pioenvs/
+.piolibdeps/
+
+# 本地工具缓存 / 编辑器
+__pycache__/
+*.py[cod]
+.vscode/
+.idea/
+*.swp
+*~
+
+# WorkBuddy 会话数据（含本机 WiFi / IP 等本地信息）
+.workbuddy-ai/
+
+# 临时脚本与截图
+.p*.py
+.ui*.png
+.s16*.png
+.bak_tbl.json
+*.bak
+*.bak-github-*
+
+# 系统文件
+Thumbs.db
+desktop.ini
+.DS_Store

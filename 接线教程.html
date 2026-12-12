@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>鱼缸水位检测器 · 实物接线图文教程</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --ink:#0f172a; --sub:#475569; --line:#e2e8f0;
+    --blue:#2563eb; --blue-bg:#eff6ff;
+    --red:#dc2626; --red-bg:#fef2f2;
+    --green:#16a34a; --green-bg:#f0fdf4;
+    --amber:#d97706; --amber-bg:#fffbeb;
+    --paper:#ffffff; --page:#f1f5f9;
+  }
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background:var(--page); color:var(--ink);
+    line-height:1.75; -webkit-font-smoothing:antialiased;
+    padding:0 0 60px;
+  }
+  .page{max-width:1060px;margin:0 auto;padding:0 20px}
+
+  /* ---------- 页头 ---------- */
+  .hero{
+    background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 55%,#1d4ed8 100%);
+    color:#fff; padding:52px 20px 46px; margin-bottom:34px;
+    position:relative; overflow:hidden;
+  }
+  .hero::after{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:
+      radial-gradient(600px 220px at 15% 0%,rgba(255,255,255,.16),transparent 70%),
+      radial-gradient(500px 260px at 92% 110%,rgba(56,189,248,.22),transparent 70%);
+  }
+  .hero-in{max-width:1060px;margin:0 auto;position:relative;z-index:1}
+  .kicker{
+    display:inline-block;font-size:12px;letter-spacing:2px;font-weight:600;
+    padding:5px 12px;border-radius:999px;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);
+    margin-bottom:16px;
+  }
+  h1{font-size:34px;line-height:1.25;font-weight:700;letter-spacing:.5px}
+  .hero p{margin-top:12px;color:#c7d7f5;font-size:15px;max-width:660px}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:22px;margin-top:22px;font-size:13px;color:#a9c1e8}
+  .hero-meta b{color:#fff;font-weight:600}
+
+  /* ---------- 区块 ---------- */
+  section{margin-bottom:36px}
+  h2{
+    font-size:21px;font-weight:700;letter-spacing:.3px;
+    display:flex;align-items:center;gap:11px;margin-bottom:16px;
+  }
+  h2 .num{
+    flex:0 0 auto;width:29px;height:29px;border-radius:9px;
+    background:var(--ink);color:#fff;font-size:14px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .card{
+    background:var(--paper);border:1px solid var(--line);border-radius:16px;
+    padding:24px;box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px -18px rgba(15,23,42,.25);
+  }
+  .card + .card{margin-top:14px}
+
+  /* ---------- 警示 ---------- */
+  .alert{
+    border:2px solid #fecaca;background:var(--red-bg);
+    border-radius:16px;padding:20px 22px;display:flex;gap:16px;align-items:flex-start;
+  }
+  .alert .ico{
+    flex:0 0 auto;width:38px;height:38px;border-radius:11px;
+    background:var(--red);color:#fff;font-size:20px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;line-height:1;
+  }
+  .alert h3{font-size:16px;color:#991b1b;margin-bottom:4px}
+  .alert p{font-size:14px;color:#7f1d1d;line-height:1.7}
+  .alert code{background:#fee2e2;padding:1px 6px;border-radius:5px;font-weight:600}
+
+  /* ---------- 材料 ---------- */
+  .mat{display:grid;grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:10px}
+  .mat-item{
+    display:flex;gap:11px;align-items:flex-start;
+    border:1px solid var(--line);border-radius:11px;padding:12px 14px;background:#fcfdff;
+  }
+  .mat-item .n{
+    flex:0 0 auto;width:22px;height:22px;border-radius:6px;background:var(--blue-bg);
+    color:var(--blue);font-size:12px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .mat-item .t{font-size:13.5px;line-height:1.5}
+  .mat-item .t small{display:block;color:var(--sub);font-size:12px;margin-top:2px}
+
+  /* ---------- 图片 ---------- */
+  figure{
+    background:#fff;border:1px solid var(--line);border-radius:16px;
+    padding:14px;overflow:hidden;
+  }
+  figure img{display:block;width:100%;height:auto;border-radius:9px}
+  figcaption{
+    text-align:center;font-size:12.5px;color:var(--sub);margin-top:12px;line-height:1.65;
+  }
+  figcaption b{color:var(--ink)}
+  .fig-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .fig-pair figure{margin:0;display:flex;flex-direction:column;justify-content:center}
+  .shot{background:#f8fafc;padding:14px}
+  .shot img{border-radius:6px}
+
+  /* ---------- 表格 ---------- */
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line)}
+  th{
+    font-size:12px;letter-spacing:.8px;text-transform:uppercase;
+    color:var(--sub);font-weight:600;background:#f8fafc;
+  }
+  th:first-child{border-radius:10px 0 0 0}
+  th:last-child{border-radius:0 10px 0 0}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:hover{background:#fafcff}
+  td b{font-weight:600}
+  .wire{
+    display:inline-block;width:11px;height:11px;border-radius:3px;
+    margin-right:7px;vertical-align:-1px;border:1px solid rgba(0,0,0,.15);
+  }
+  .w-red{background:#dc2626}.w-black{background:#1f2937}
+  .w-yellow{background:#eab308}.w-green{background:#22c55e}
+  .w-gray{background:#94a3b8}
+  .tag{
+    display:inline-block;font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:999px;
+  }
+  .tag.must{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}
+  .tag.opt{background:#f1f5f9;color:#475569;border:1px solid #e2e8f0}
+
+  /* ---------- 步骤 ---------- */
+  .step{display:flex;gap:16px;padding:18px 0;border-bottom:1px dashed var(--line)}
+  .step:last-child{border-bottom:none;padding-bottom:0}
+  .step:first-child{padding-top:0}
+  .step .idx{
+    flex:0 0 auto;width:34px;height:34px;border-radius:10px;
+    background:var(--blue);color:#fff;font-weight:700;font-size:15px;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 4px 10px -4px rgba(37,99,235,.6);
+  }
+  .step h4{font-size:15.5px;margin-bottom:5px}
+  .step p{font-size:14px;color:var(--sub);line-height:1.72}
+  .step p + p{margin-top:6px}
+  code{
+    background:#f1f5f9;border:1px solid var(--line);border-radius:5px;
+    padding:1px 6px;font-size:12.5px;color:#0f172a;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+
+  /* ---------- 状态对照 ---------- */
+  .states{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .state-card{border-radius:14px;padding:18px;border:1px solid var(--line);background:#fff}
+  .state-card .lamp{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;margin-bottom:10px}
+  .lamp i{width:12px;height:12px;border-radius:50%;display:inline-block}
+  .lamp.on i{background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.18)}
+  .lamp.off i{background:#cbd5e1;box-shadow:0 0 0 4px rgba(148,163,184,.14)}
+  .state-card .big{font-size:22px;font-weight:700;margin-bottom:6px}
+  .state-card .big.g{color:var(--green)}
+  .state-card .big.r{color:var(--red)}
+  .state-card .desc{font-size:13px;color:var(--sub);line-height:1.7}
+  .state-card .lv{
+    margin-top:12px;font-size:12.5px;font-family:ui-monospace,Menlo,Consolas,monospace;
+    background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:7px 10px;color:#334155;
+  }
+
+  /* ---------- 清单 ---------- */
+  .check{list-style:none}
+  .check li{
+    display:flex;gap:11px;align-items:flex-start;font-size:14px;
+    padding:9px 0;border-bottom:1px solid #f1f5f9;
+  }
+  .check li:last-child{border-bottom:none}
+  .check li::before{
+    content:"";flex:0 0 auto;width:17px;height:17px;margin-top:3px;
+    border:2px solid #cbd5e1;border-radius:5px;
+  }
+  .check li b{font-weight:600}
+
+  /* ---------- 排错 ---------- */
+  .faq details{
+    border:1px solid var(--line);border-radius:11px;margin-bottom:9px;
+    background:#fff;overflow:hidden;
+  }
+  .faq summary{
+    cursor:pointer;padding:13px 16px;font-weight:600;font-size:14px;
+    list-style:none;display:flex;align-items:center;gap:10px;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::before{
+    content:"?";flex:0 0 auto;width:20px;height:20px;border-radius:6px;
+    background:var(--amber-bg);color:var(--amber);font-size:12px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .faq details[open] summary{border-bottom:1px solid var(--line);background:#fafcff}
+  .faq .body{padding:13px 16px;color:var(--sub);font-size:13.5px;line-height:1.75}
+  .faq .body b{color:var(--ink)}
+
+  .note{
+    background:var(--blue-bg);border:1px solid #bfdbfe;border-radius:12px;
+    padding:14px 16px;font-size:13.5px;color:#1e3a8a;line-height:1.75;margin-top:14px;
+  }
+  .note b{color:#1e40af}
+  .note.warn{background:var(--amber-bg);border-color:#fde68a;color:#92400e}
+  .note.warn b{color:#78350f}
+
+  footer{
+    text-align:center;color:#94a3b8;font-size:12.5px;
+    margin-top:44px;padding-top:22px;border-top:1px solid var(--line);line-height:1.9;
+  }
+  footer a{color:#94a3b8}
+
+  @media (max-width:760px){
+    h1{font-size:26px}
+    .hero{padding:38px 18px 34px}
+    .states,.fig-pair{grid-template-columns:1fr}
+    .card{padding:18px}
+  }
+  @media print{
+    body{background:#fff}
+    .hero{background:#1e3a8a !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .card,figure{box-shadow:none;break-inside:avoid}
+    section{break-inside:avoid}
+    .faq details{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<!-- ======================= 页头 ======================= -->
+<div class="hero">
+  <div class="hero-in">
+    <span class="kicker">ESP32-S3 SUPERMINI · LM393 · 实物接线</span>
+    <h1>鱼缸水位检测器 · 实物接线图文教程</h1>
+    <p>下面每一张都是真实器件照片，线画在哪、接到哪个针，图上直接标出来了。整机只用 <b>3 根母对母杜邦线</b>，探针用套装自带的那根 2 芯线，全程不用电烙铁。</p>
+    <div class="hero-meta">
+      <span>难度：<b>入门</b></span>
+      <span>工具：<b>无需焊接</b></span>
+      <span>用时：<b>约 10 分钟</b></span>
+      <span>供电：<b>USB-C 5V</b></span>
+    </div>
+  </div>
+</div>
+
+<div class="page">
+
+<!-- ======================= 0. 红线警告 ======================= -->
+<section>
+  <div class="alert">
+    <div class="ico">!</div>
+    <div>
+      <h3>接电前必看：VCC 只能接 3V3，绝不能接 5V</h3>
+      <p>
+        LM393 模块的 <code>VCC</code> 必须接到 ESP32-S3 SuperMini 的 <code>3V3</code> 引脚。
+        一旦接到 <code>5V</code>，模块的数字输出会以 5V 电平回灌 GPIO，<b>直接烧毁 ESP32-S3 的 IO 口甚至主控芯片</b>。
+        这是整个接线过程中唯一会造成硬件损坏的错误，接电前请把这一根线单独检查两遍。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 1. 材料 ======================= -->
+<section>
+  <h2><span class="num">1</span>清点材料</h2>
+  <div class="card">
+    <div class="mat">
+      <div class="mat-item"><span class="n">1</span><span class="t">ESP32-S3 SuperMini 开发板<small>USB-C 接口，已焊排针</small></span></div>
+      <div class="mat-item"><span class="n">2</span><span class="t">LM393 土壤湿度模块（HW-103）<small>蓝色小板，四针 + 蓝色电位器</small></span></div>
+      <div class="mat-item"><span class="n">3</span><span class="t">HW-080 叉形探针<small>套装自带，黑色头部 + 两条镀镍条</small></span></div>
+      <div class="mat-item"><span class="n">4</span><span class="t">母对母杜邦线 × 3<small>模块四针 → 主板，只用 3 根</small></span></div>
+      <div class="mat-item"><span class="n">5</span><span class="t">套装自带的 2 芯探针线<small>一端插探针，一端插模块端子</small></span></div>
+      <div class="mat-item"><span class="n">6</span><span class="t">长尾夹 / 防水胶带<small>把探针固定在缸壁上</small></span></div>
+      <div class="mat-item"><span class="n">7</span><span class="t">小号十字螺丝刀<small>调蓝色电位器用</small></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 2. 认识器件 ======================= -->
+<section>
+  <h2><span class="num">2</span>先认清这两个器件</h2>
+
+  <div class="fig-pair">
+    <figure>
+      <img src="assets/esp32s3_supermini.jpg" alt="ESP32-S3 SuperMini 开发板实物照片，正面与背面">
+      <figcaption><b>ESP32-S3 SuperMini</b><br>23.5×18 mm 小方板，一颗 USB-C，两颗按键（BOOT / RESET），板载 RGB 灯。你手上那块通常已经焊好两侧排针。</figcaption>
+    </figure>
+
+    <figure class="shot">
+      <img src="assets/probe_kit.jpg" alt="LM393 模块与叉形探针实物照片，含连接线">
+      <figcaption><b>HW-103 模块 + HW-080 叉形探针</b><br>黑色头部是探针，两条镀镍条是感应电极；中间橙色 2 芯线一头插探针、一头插模块左侧的 2 针端子。</figcaption>
+    </figure>
+  </div>
+
+  <figure style="margin-top:14px">
+    <img src="assets/lm393_annot.png" alt="LM393 模块四个引脚的正确顺序标注：最上AO、其次DO、GND、最下VCC">
+    <figcaption><b>四针顺序（从上往下）：AO → DO → GND → VCC</b><br>把模块拿在手里、探头端子朝左、针脚朝右：最上面那根是 <code>AO</code>，最下面那根是 <code>VCC</code>。板上白色丝印印的就是这个顺序。</figcaption>
+  </figure>
+
+  <div class="alert" style="margin-top:14px">
+    <div class="ico">!</div>
+    <div>
+      <h3>卖家的引脚标注图是错的，别照着接</h3>
+      <p>
+        网上很多商品图把红色标注线画成「VCC 在最上、AO 在最下」，<b>和你板子上的丝印正好相反</b>。
+        照那张图接，模块的 VCC 会插到板子的 GPIO4 上、3V3 会直接灌进模块的 DO 输出脚，<b>模块和 GPIO 都可能烧掉</b>。
+        一切<b>以板子上印的白字为准</b>：<code>AO</code> 最上、<code>VCC</code> 最下。
+      </p>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>ESP32 这头的引脚位置：</b>把板子 USB-C 朝上、元件面朝自己，
+    <b>右边一排</b>从上往下是 <code>5V → GND → 3V3 → 13 → 12 → 11 → 10 → 9 → 8</code>；
+    <b>左边一排</b>从上往下是 <code>TX → RX → 1 → 2 → 3 → 4 → 5 → 6 → 7</code>。
+    所以 <code>3V3</code> 是右边第 3 个，<code>GPIO4</code> 是左边第 6 个（丝印只有一个数字 <code>4</code>）。
+    不同批次丝印可能略有差异，<b>以你板子上印的字为准</b>。
+  </div>
+</section>
+
+<!-- ======================= 3. 实物接线总图 ======================= -->
+<section>
+  <h2><span class="num">3</span>实物接线总图（照着这张接）</h2>
+
+  <figure>
+    <img src="assets/wiring_photo.png" alt="实物接线图：ESP32-S3 SuperMini 与 LM393 模块之间用红黑黄三根杜邦线连接">
+    <figcaption>
+      <b>图 3 · 三根线的走法</b><br>
+      红线：板子 <code>3V3</code> → 模块 <code>VCC</code>　｜　
+      黑线：板子 <code>GND</code> → 模块 <code>GND</code>　｜　
+      黄线：板子 <code>4</code>（GPIO4）→ 模块 <code>DO</code>　｜　
+      <code>AO</code> 空着不接
+    </figcaption>
+  </figure>
+
+  <div class="note warn">
+    <b>关于模块的排针顺序：</b>上图为了把线画清楚，模块做了水平翻转，所以板上的 <code>PWR</code> / <code>OUT</code> 丝印是重画的。
+    <b>翻转不改变针的上下顺序</b>——正着看、倒着看、翻过来看，四个针永远是从上往下
+    <code>AO → DO → GND → VCC</code>：<b>最上面那根是 AO，最下面那根是 VCC</b>。
+    接线前低头看一眼板上印的白字，对得上再插。
+  </div>
+</section>
+
+<!-- ======================= 4. 接线表 ======================= -->
+<section>
+  <h2><span class="num">4</span>接线对照表</h2>
+  <div class="card" style="padding:0;overflow:hidden">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:22%">LM393 模块</th>
+          <th style="width:28%">ESP32-S3 SuperMini</th>
+          <th style="width:16%">线色</th>
+          <th>说明</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>VCC</b></td>
+          <td><b>3V3</b>（右排第 3 个）</td>
+          <td><span class="wire w-red"></span>红</td>
+          <td><span class="tag must">严禁 5V</span></td>
+        </tr>
+        <tr>
+          <td><b>GND</b></td>
+          <td><b>GND</b>（右排第 2 个）</td>
+          <td><span class="wire w-black"></span>黑</td>
+          <td>共地，必接</td>
+        </tr>
+        <tr>
+          <td><b>DO</b></td>
+          <td><b>4</b>（左排第 6 个）</td>
+          <td><span class="wire w-yellow"></span>黄</td>
+          <td>数字输出，丝印只有一个 <code>4</code></td>
+        </tr>
+        <tr>
+          <td><b>AO</b></td>
+          <td>—</td>
+          <td><span class="wire w-gray"></span>—</td>
+          <td><span class="tag opt">悬空不接</span></td>
+        </tr>
+        <tr>
+          <td><b>探头端子 ①</b></td>
+          <td>探针 2 芯线</td>
+          <td><span class="wire w-green"></span>—</td>
+          <td rowspan="2">套装自带那根橙黄线，<b>不分正负</b>，可互换</td>
+        </tr>
+        <tr>
+          <td><b>探头端子 ②</b></td>
+          <td>探针 2 芯线</td>
+          <td><span class="wire w-green"></span>—</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note">
+    <b>为什么只要 3 根杜邦线？</b> 主板侧 3 根（VCC / GND / DO）；探针那头用<b>套装自带的 2 芯线</b>，一头插探针的 2 针，一头插模块左侧的绿色端子，不需要额外杜邦线。
+    板子和模块用的都是公排针，母头直接套上去就行，<b>全程不用电烙铁</b>。
+  </div>
+</section>
+
+<!-- ======================= 5. 分步操作 ======================= -->
+<section>
+  <h2><span class="num">5</span>分步操作</h2>
+  <div class="card">
+
+    <div class="step">
+      <div class="idx">0</div>
+      <div>
+        <h4>先断电，别插 USB</h4>
+        <p>接线全过程都<b>不要给板子上电</b>。插着 USB 接线时手一抖，红线碰到旁边的 5V 焊盘，芯片就没了。</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="idx">1</div>
+      <div>
+        <h4>接电源：红线 + 黑线</h4>
+        <p>红线一头套 <code>LM393 VCC</code>，另一头套板子右排第 3 个 <code>3V3</code>；黑线一头套 <code>LM393 GND</code>，另一头套板子右排第 2 个 <code>GND</code>。</p>
+        <p>套好后<b>轻轻拽一下</b>，确认母头卡进排针不会脱落。这两根接反会立刻烧模块，接完先单独核对一遍。</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="idx">2</div>
+      <div>
+        <h4>接信号：黄线</h4>
+        <p>黄线一头套 <code>LM393 DO</code>，另一头套板子左排第 6 个 <code>4</code>（GPIO4）。</p>
+        <p>模块上的 <code>AO</code> 引脚<b>空着不接</b>，不用管它。</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="idx">3</div>
+      <div>
+        <h4>接探头：套装那根 2 芯线</h4>
+        <p>拿套装里的橙黄 2 芯线：一端两个母头插进探针黑色头部的两根针，另一端两个母头插进模块左侧的绿色端子。</p>
+        <p>两端都<b>不分正负</b>，随便插。插好后轻轻拽一下，确认卡紧不会掉。</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="idx">4</div>
+      <div>
+        <h4>检查三件事，再上电</h4>
+        <p>① 红线两端是不是 <code>VCC ↔ 3V3</code>；② 有没有线头搭到旁边的焊盘；③ 模块上有没有金属物短路。</p>
+        <p>确认无误后，插 USB-C 供电。模块上的<b>PWR 电源灯</b>应该亮起。</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ======================= 6. 电位器 ======================= -->
+<section>
+  <h2><span class="num">6</span>调电位器（决定在哪个水位报警）</h2>
+
+  <figure>
+    <img src="assets/pot_zoom.png" alt="LM393 模块上的蓝色电位器特写，带十字槽" style="max-width:440px;margin:0 auto">
+    <figcaption><b>图 4 · 蓝色旋钮就是阈值电位器</b><br>用小号十字螺丝刀插进中间的十字槽，左右微调，就能改变「水面低到什么程度才算缺水」。</figcaption>
+  </figure>
+
+  <div class="card" style="margin-top:14px">
+    <div class="step">
+      <div class="idx">1</div>
+      <div>
+        <h4>探针挂好，末端对齐警戒水位</h4>
+        <p>先把探针按下一节的方式挂到缸壁上，末端正好在你希望报警的水位高度。</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="idx">2</div>
+      <div>
+        <h4>上电，看灯</h4>
+        <p>插 USB 供电。把探针<b>提出水面</b> → <code>OUT</code> 灯应该灭；<b>放回水中</b> → <code>OUT</code> 灯应该亮。</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="idx">3</div>
+      <div>
+        <h4>状态不对就拧</h4>
+        <p>一边把探针拿进拿出，一边用螺丝刀慢慢拧蓝色旋钮，直到出现「入水亮、出水灭」的切换点。</p>
+        <p>找到临界点后，<b>再往"正常"方向回拧半圈</b>，给水面波动留出余量，避免水位刚好卡在临界值时来回跳。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="states" style="margin-top:14px">
+    <div class="state-card">
+      <div class="lamp on"><i></i>OUT 灯亮</div>
+      <div class="big g">浸水 · 正常</div>
+      <div class="desc">两条镀镍条被水导通，比较器判定为有水。</div>
+      <div class="lv">DO 输出 = 高电平 1（3.3V）</div>
+    </div>
+    <div class="state-card">
+      <div class="lamp off"><i></i>OUT 灯灭</div>
+      <div class="big r">离水 · 缺水</div>
+      <div class="desc">水面低于探针末端，两根线之间断路。</div>
+      <div class="lv">DO 输出 = 低电平 0（0V）</div>
+    </div>
+  </div>
+
+  <div class="note warn">
+    <b>实测结论（2026-12-11 修正）：</b> 本套 HW-103 模块的 DO 极性是
+    <b>浸水 = 高电平 1</b>、<b>离水 = 低电平 0</b>，与早期资料描述的相反。
+    判定依据：用杜邦线直接短接模块的 2 芯探头端子，37 秒内做了 34 次短接／开路，
+    短接时 <code>DO</code> 稳定为 <code>1</code>，松手即回 <code>0</code>。
+  </div>
+
+  <div class="note">
+    <b>怎么改极性？</b> 固件默认已按上面实测结果配置（<code>probeInvert=true</code>）。
+    若换到极性相反的批次，不必改代码：网页「探针极性校准」卡片点
+    <b>手动反转极性</b>，或串口发 <code>invert</code> 即可，设置会存进 NVS。
+  </div>
+</section>
+
+<!-- ======================= 7. 探针制作 ======================= -->
+<section>
+  <h2><span class="num">7</span>探针怎么装</h2>
+
+  <figure>
+    <svg viewBox="0 0 760 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="叉形探针竖直插入水中的方向示意" style="width:100%;height:auto">
+      <!-- 探针主体 -->
+      <rect x="248" y="58" width="118" height="68" rx="7" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+      <rect x="266" y="30" width="9" height="30" rx="2" fill="#94a3b8"/>
+      <rect x="339" y="30" width="9" height="30" rx="2" fill="#94a3b8"/>
+      <text x="307" y="98" text-anchor="middle" font-size="10" fill="#94a3b8">HW-080</text>
+
+      <!-- 两条镀镍条 -->
+      <rect x="262" y="126" width="30" height="196" rx="4" fill="#ddd3b4" stroke="#b8ac88" stroke-width="1.5"/>
+      <rect x="322" y="126" width="30" height="196" rx="4" fill="#ddd3b4" stroke="#b8ac88" stroke-width="1.5"/>
+      <g fill="#b8ac88">
+        <circle cx="277" cy="150" r="3.2"/><circle cx="277" cy="176" r="3.2"/><circle cx="277" cy="202" r="3.2"/>
+        <circle cx="277" cy="228" r="3.2"/><circle cx="277" cy="254" r="3.2"/><circle cx="277" cy="280" r="3.2"/>
+        <circle cx="337" cy="150" r="3.2"/><circle cx="337" cy="176" r="3.2"/><circle cx="337" cy="202" r="3.2"/>
+        <circle cx="337" cy="228" r="3.2"/><circle cx="337" cy="254" r="3.2"/><circle cx="337" cy="280" r="3.2"/>
+      </g>
+
+      <!-- 水面 -->
+      <rect x="120" y="248" width="520" height="150" fill="#7dd3fc" opacity="0.45"/>
+      <line x1="120" y1="248" x2="640" y2="248" stroke="#38bdf8" stroke-width="2.5"/>
+      <text x="632" y="242" text-anchor="end" font-size="10.5" fill="#0284c7">水面</text>
+
+      <!-- 警戒线 -->
+      <line x1="120" y1="322" x2="640" y2="322" stroke="#f59e0b" stroke-width="2" stroke-dasharray="8 6"/>
+      <text x="632" y="316" text-anchor="end" font-size="10.5" font-weight="600" fill="#b45309">警戒水位</text>
+
+      <!-- 夹子 -->
+      <rect x="228" y="66" width="24" height="52" rx="5" fill="#64748b"/>
+      <rect x="362" y="66" width="24" height="52" rx="5" fill="#64748b"/>
+
+      <!-- 标注 -->
+      <line x1="410" y1="92" x2="466" y2="92" stroke="#94a3b8" stroke-width="1.2"/>
+      <text x="474" y="96" font-size="11" fill="#334155">头部朝上，留在水面以上</text>
+
+      <line x1="410" y1="200" x2="466" y2="200" stroke="#94a3b8" stroke-width="1.2"/>
+      <text x="474" y="204" font-size="11" fill="#334155">两条镀镍条都浸水才导通</text>
+
+      <line x1="410" y1="322" x2="466" y2="322" stroke="#94a3b8" stroke-width="1.2"/>
+      <rect x="470" y="311" width="92" height="18" fill="#ffffff" opacity="0.92" rx="3"/>
+      <text x="474" y="326" font-size="11" font-weight="600" fill="#b45309">尖端 = 报警水位</text>
+
+      <line x1="200" y1="92" x2="222" y2="92" stroke="#94a3b8" stroke-width="1.2"/>
+      <text x="192" y="96" text-anchor="end" font-size="11" fill="#334155">夹子</text>
+    </svg>
+    <figcaption><b>图 5 · 叉形探针的安装方向</b><br>必须<b>竖直</b>插：黑色头部朝上留在水面以上，两条镀镍条垂直入水，尖端正好落在警戒水位。</figcaption>
+  </figure>
+
+  <div class="card" style="margin-top:14px">
+    <div class="step">
+      <div class="idx">1</div>
+      <div>
+        <h4>竖直插入，别斜着插</h4>
+        <p>叉形探针是两条平行电极，只有<b>两条同时接触水</b>才导通。斜着插或横着放，可能只有一条碰到水，模块永远判「缺水」。</p>
+        <p>尖端朝下垂直放，水面下降时两条同时离开水，信号最干净。</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="idx">2</div>
+      <div>
+        <h4>头部留在水面以上</h4>
+        <p>黑色头部里有焊点和 2 芯线接口，<b>不能泡水</b>。让头部高出水面 1 cm 以上，只让两条镀镍条入水。</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="idx">3</div>
+      <div>
+        <h4>用夹子固定在缸壁</h4>
+        <p>拿一个长尾夹或塑料夹，夹住探针头部，把夹子挂在缸壁上沿。调整探针高度，让<b>尖端正好对齐警戒水位</b>，然后夹紧。</p>
+        <p>没有夹子就用防水胶带把头部贴在缸壁外侧，探针条垂进水里。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="note warn">
+    <b>镀镍探针泡水会慢慢电解发黑。</b> 这是直流电解的正常现象，不影响短期使用，但几个月后接触电阻会变大、读数开始飘。
+    想用得久，可以给两条镀镍条<b>刷一层绝缘漆（或指甲油），只留最下面 3~5 mm 裸露</b>——这样只有尖端参与导电，腐蚀面积小很多，报警点也更准。
+    更彻底的做法是换成 316 不锈钢线接在模块端子上（见最后一节）。
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">8</span>装到鱼缸上</h2>
+
+  <figure>
+    <svg viewBox="0 0 760 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="叉形探针挂在鱼缸壁上的侧视示意图，尖端与警戒水位齐平" style="width:100%;height:auto">
+      <!-- 缸体 -->
+      <rect x="180" y="110" width="480" height="290" rx="4" fill="#f0f9ff" stroke="#64748b" stroke-width="3.5"/>
+      <!-- 水体 -->
+      <rect x="183" y="230" width="474" height="167" fill="#7dd3fc" opacity="0.55"/>
+      <line x1="183" y1="230" x2="657" y2="230" stroke="#38bdf8" stroke-width="2.5"/>
+      <text x="650" y="224" text-anchor="end" font-size="10.5" fill="#0284c7">当前水面</text>
+
+      <!-- 警戒水位 -->
+      <line x1="180" y1="320" x2="660" y2="320" stroke="#f59e0b" stroke-width="2" stroke-dasharray="8 6"/>
+      <text x="652" y="314" text-anchor="end" font-size="10.5" font-weight="600" fill="#b45309">警戒水位</text>
+
+      <!-- 探针：头部在缸外，两条垂入水中 -->
+      <rect x="222" y="72" width="96" height="54" rx="6" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+      <rect x="236" y="50" width="8" height="24" rx="2" fill="#94a3b8"/>
+      <rect x="296" y="50" width="8" height="24" rx="2" fill="#94a3b8"/>
+      <rect x="234" y="126" width="26" height="194" rx="4" fill="#ddd3b4" stroke="#b8ac88" stroke-width="1.5"/>
+      <rect x="280" y="126" width="26" height="194" rx="4" fill="#ddd3b4" stroke="#b8ac88" stroke-width="1.5"/>
+
+      <!-- 夹子 -->
+      <rect x="206" y="80" width="22" height="40" rx="5" fill="#64748b"/>
+      <rect x="312" y="80" width="22" height="40" rx="5" fill="#64748b"/>
+
+      <!-- 2 芯线 -->
+      <path d="M240,50 C240,26 300,20 320,34" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+      <path d="M300,50 C300,30 330,26 344,38" fill="none" stroke="#fb923c" stroke-width="3" stroke-linecap="round"/>
+      <text x="400" y="34" text-anchor="middle" font-size="10.5" fill="#b45309">2 芯线接模块左侧端子</text>
+
+      <!-- 标注 -->
+      <text x="150" y="150" text-anchor="end" font-size="10.5" fill="#475569">夹子挂在</text>
+      <text x="150" y="166" text-anchor="end" font-size="10.5" fill="#475569">缸壁上沿</text>
+      <line x1="154" y1="156" x2="204" y2="120" stroke="#94a3b8" stroke-width="1.2"/>
+
+      <text x="360" y="356" font-size="11" fill="#1e293b">尖端齐平警戒线</text>
+      <line x1="358" y1="348" x2="310" y2="322" stroke="#94a3b8" stroke-width="1.2"/>
+
+      <text x="360" y="200" font-size="11" fill="#334155">头部高出水面，不泡水</text>
+      <line x1="358" y1="194" x2="306" y2="124" stroke="#94a3b8" stroke-width="1.2"/>
+    </svg>
+    <figcaption><b>图 6 · 侧视安装</b><br>探针挂在缸壁内侧，头部露出水面，两条镀镍条垂进水里，尖端落在警戒水位线上。水面一旦降到尖端以下，模块立刻输出缺水信号。</figcaption>
+  </figure>
+
+  <div class="note">
+    <b>为什么尖端要对齐警戒线？</b> 探针尖端就是「触发点」。尖端越深，要等水掉得更多才报警；尖端越浅，一点蒸发就误报。
+    把尖端定在你希望补水的水位，鱼缸的日常蒸发就不会频繁打扰你。
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">9</span>上电验收清单</h2>
+  <div class="card">
+    <ul class="check">
+      <li><span>模块 <b>PWR 电源灯</b>常亮，板子不烫手</span></li>
+      <li><span>探针浸在水里时，模块 <b>OUT（开关指示）灯亮</b></span></li>
+      <li><span>把探针提出水面，<b>OUT 灯灭</b></span></li>
+      <li><span>探针<b>竖直</b>放置，两条镀镍条都入水，尖端齐平警戒线</span></li>
+      <li><span>探针<b>黑色头部高出水面</b>，没有泡水</span></li>
+      <li><span>探针被夹子/胶带固定牢，水面波动时不会晃</span></li>
+      <li><span>红线两端确认是 <b>VCC（最下针）↔ 3V3</b>，不是 5V、不是 AO</span></li>
+      <li><span><b>AO（最上针）悬空</b>，没有多余线搭在板子上</span></li>
+    </ul>
+  </div>
+  <div class="note">
+    有万用表的话再确认一遍：直流档量 <code>3V3</code> 与 <code>GND</code> 之间应为 <b>3.2~3.4V</b>；
+    量 <code>DO</code> 与 <code>GND</code> 之间，浸水约 <b>3.3V</b>，离水约 <b>0V</b>。
+  </div>
+</section>
+
+<!-- ======================= 10. 排错 ======================= -->
+<section>
+  <h2><span class="num">10</span>接完不正常？对症排查</h2>
+  <div class="faq">
+    <details>
+      <summary>OUT 灯一直亮，探针提出水面也不灭</summary>
+      <div class="body">电位器阈值偏了。<b>用小螺丝刀慢慢拧蓝色旋钮</b>，边拧边把探针拿进拿出，直到出现"入水亮、出水灭"的切换点。如果拧到底都没变化，检查 DO 那根黄线是不是没插实。</div>
+    </details>
+    <details>
+      <summary>OUT 灯一直灭，怎么都不亮</summary>
+      <div class="body">先看 <b>PWR 电源灯</b>亮不亮。不亮 = VCC 或 GND 没接通，重点查红线是不是插在 <code>3V3</code> 上、有没有插到旁边的空焊盘。<br>电源灯亮但 OUT 不亮 = 探针没导通，用镊子或一截导线<b>短接模块左侧那两个端子</b>，OUT 灯应该立刻亮——亮说明模块没问题，是探针或那根 2 芯线的接触问题。</div>
+    </details>
+    <details>
+      <summary>状态乱跳，一会儿缺水一会儿正常</summary>
+      <div class="body">三个常见原因：① 探针<b>斜插或横放</b>，两条镀镍条一条在水里一条在水面，水位一晃就通断交替——改成竖直插入；② 探针尖端正好卡在临界水位，水面一波动就来回切——把探针往下挪 5 mm，让正常水位有足够余量；③ 2 芯线的母头没插紧，接触电阻不稳定——拔下来重插，听到"咔"一声才算到位。</div>
+    </details>
+    <details>
+      <summary>探针泡几天就发黑、发绿</summary>
+      <div class="body">这是直流电解腐蚀，属于正常物理现象，不是接线错误。缓解办法：给两条镀镍条<b>刷一层绝缘漆或指甲油，只留最下面 3~5 mm 裸露</b>；或者换成 316 不锈钢线接在模块端子上（见下一节）。这套是 10 个一包，用坏了直接换一根，成本很低。</div>
+    </details>
+    <details>
+      <summary>板子插上 USB 后发烫 / 电脑提示过流</summary>
+      <div class="body"><b>立刻拔掉 USB。</b> 99% 是红线接到了 <code>5V</code> 而不是 <code>3V3</code>，或者有杜邦线的金属部分同时碰到了两个相邻焊盘造成短路。全部拔下来重新按图接一遍，接线时不要通电。</div>
+    </details>
+    <details>
+      <summary>模块的 AO 到底要不要接</summary>
+      <div class="body">
+        <p style="margin:0 0 8px"><b>默认不用接，悬空即可。</b> 本方案的 8 级水位是靠读 <code>DO</code> 引脚的<b>模拟电压</b>实现的
+        （这块模块的比较器输出停在 570~850mV 的中间电平，随探针电阻连续变化），所以 <code>AO</code> 一根线都不用加。</p>
+        <p style="margin:0 0 8px"><code>AO</code> 是模块的原始模拟输出，量程宽得多（0~3.3V 级），线性也更好。
+        接上 <code>AO → GPIO5</code> 的好处是分级更细、对蓝色电位器的位置不敏感、抗漂移更强；
+        代价是多一根线，并且要在网页上做一次两点校准（探针离水记 0%、整根浸没记 100%）。</p>
+        <p style="margin:0"><b>结论：</b>只做 0~8 级报警，<b>不用接</b>；想读更细的连续百分比或长期稳定性要求高，再接。</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ======================= 11. 进阶 ======================= -->
+<section>
+  <h2><span class="num">11</span>进阶：换成不锈钢探针更耐用</h2>
+
+  <div class="card">
+    <p style="font-size:14px;color:#475569;margin-bottom:14px">
+      叉形探针的镀镍条泡在水里会电解，几个月后发黑、读数变飘。想一劳永逸，把探针换成两根 316 不锈钢线，模块和接线完全不动。
+    </p>
+    <div class="step">
+      <div class="idx">1</div>
+      <div>
+        <h4>拔掉原来的叉形探针</h4>
+        <p>把 2 芯线从模块左侧端子上拔下来，探针整根收起来备用。</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="idx">2</div>
+      <div>
+        <h4>两根杜邦线接模块端子</h4>
+        <p>再找两根母对母杜邦线（套装里一般会多给几根，用剩下的那几根就行），一头分别套在模块左侧的两个端子上（<b>不分正负</b>）。</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="idx">3</div>
+      <div>
+        <h4>不锈钢线插进另一头</h4>
+        <p>把 22 AWG 不锈钢线的一端插进母头孔里，用尖嘴钳把金属片压紧，再套热缩管。两根线竖直垂进水里，间距 1~2 cm，末端齐平警戒线。</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="idx">4</div>
+      <div>
+        <h4>重新调一次电位器</h4>
+        <p>换了探针，水的导电面积变了，阈值要重调：探针入水时拧到 OUT 灯刚亮，再回拧半圈。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>为什么不锈钢更耐用？</b> 316 不锈钢在水里的电解速率比镀镍层低一个数量级，而且线材可以做得又细又短，暴露面积小。
+    配合「只让末端 3~5 mm 入水」，一根线能用一年以上。
+  </div>
+</section>
+
+<!-- ======================= 12. 两种供电方案 ======================= -->
+<section>
+  <h2><span class="num">12</span>进阶：两种供电方案（决定探针能用多久）</h2>
+
+  <div class="card">
+    <p style="font-size:14px;color:#475569;margin-bottom:14px">
+      区别只在<b>模块 VCC 接哪一根针</b>，其余三根线完全一样。常电最简单；自控供电能让镀镍条寿命延长几千倍。
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:26%">对比项</th>
+          <th>方案 A · 常电</th>
+          <th>方案 B · 自控供电</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>VCC 接哪</b></td>
+          <td>3V3（右排第 3 个）</td>
+          <td><b>GPIO6</b>（左排第 8 个，丝印 <code>6</code>）</td>
+        </tr>
+        <tr>
+          <td><b>模块通电时间</b></td>
+          <td>24 小时不间断</td>
+          <td>每次读数约 150ms</td>
+        </tr>
+        <tr>
+          <td><b>探针带电占比</b></td>
+          <td>100%</td>
+          <td><b>0.0042%</b>（1 小时一次）</td>
+        </tr>
+        <tr>
+          <td><b>镀镍条腐蚀</b></td>
+          <td>几个月后发黑、读数开始飘</td>
+          <td><span class="tag must">基本可忽略</span></td>
+        </tr>
+        <tr>
+          <td><b>适用场景</b></td>
+          <td>刚装好、要反复调电位器</td>
+          <td>确定要长期泡在鱼缸里</td>
+        </tr>
+        <tr>
+          <td><b>要不要改固件</b></td>
+          <td colspan="2"><span class="tag must">都不用</span> 同一份固件开机自动识别，换接法只动 VCC 一根线</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <p style="font-size:14px;color:#475569;margin-bottom:12px">
+      <b>方案 B 怎么接：</b>把红线从 <code>3V3</code> 拔下来，改插到左排的 <code>GPIO6</code>（丝印只有数字 <code>6</code>）。GND、DO 两根都不动。
+    </p>
+    <div class="note warn">
+      <b>左排丝印顺序（上→下）：</b>
+      <code>TX → RX → 1 → 2 → 3 → 4 → 5 → <b>6</b> → 7</code>。
+      <code>6</code> 和 <code>7</code> 紧挨着，插错一格非常常见 —— 这也是本次调试踩到的坑。
+      不过固件会自动识别 <code>GPIO6~13</code> 里任意一个，插到 <code>7</code> 也能认出来，不会白折腾。
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <p style="font-size:14px;color:#475569;margin-bottom:12px">
+      <b>固件自动识别：</b>两种接法共用同一份固件。开机时固件把所有候选脚设为高阻，先看模块是否已经有电
+      （有 → VCC 接 <code>3V3</code>），再逐个拉高看哪个能让 <code>DO</code> 电压起来（有 → VCC 接在那个 GPIO 上）。
+      整个过程约 1.5 秒，只在开机跑一次。
+    </p>
+    <p style="font-size:14px;color:#475569;margin-bottom:12px">
+      串口会直接告诉你结论：
+    </p>
+    <pre style="background:#0f172a;color:#e2e8f0;padding:12px 14px;border-radius:8px;font-size:12.5px;overflow:auto">[pwr] 识别到 VCC 接在 GPIO6（可断电）DO=780mV      ← 方案 B
+[pwr] 识别到 VCC 接 3V3（常电，无法断电）DO=572mV   ← 方案 A
+[pwr] ! 未识别到供电 DO=0mV —— 检查 VCC/GND 是否插好</pre>
+    <p style="font-size:14px;color:#475569;margin:12px 0">
+      网页「<b>供电方案（自动识别）</b>」卡片会显示识别到的接线和控制脚。换完线不想重启，点卡片上的
+      <b>「重新识别」</b>；自动认错了可以用下拉框手动指定 <code>VCC 接在 GPIOx</code> 后点「指定」。
+    </p>
+    <div class="note">
+      <b>方案 B 的间隔怎么选：</b>网页上点 5 分钟 / 30 分钟 / 1 小时 / 6 小时 / 1 天即可。
+      选了间隔就等于开启间歇供电；接回 <code>3V3</code> 后按钮会自动置灰 —— 硬件上没有开关可控，固件不会假装能断电。
+    </div>
+  </div>
+
+  <div class="note">
+    <b>为什么断电能防腐？</b> 直流电解的腐蚀量与<b>通电时间</b>成正比。每小时只通电 150ms，
+    一年累计带电约 22 分钟，比常电少约 24000 倍。配合第 11 节「只留尖端 3~5mm 裸露」，腐蚀基本可以忽略。
+  </div>
+
+  <div class="note">
+    <b>完整接线图：</b>
+    <code>assets/wiring_optionA_alwayson.png</code>（常电）、
+    <code>assets/wiring_optionB_switched.png</code>（自控供电）。
+    中文详细说明见项目根目录 <code>两种供电方案.md</code>。
+  </div>
+</section>
+
+<!-- ======================= 13. 8 级水位标定 ======================= -->
+<section>
+  <h2><span class="num">13</span>把探针变成 8 级水位计</h2>
+
+  <div class="card">
+    <p style="font-size:14px;color:#475569;margin-bottom:14px">
+      HW-080 探针上有 8 条横线。<b>水面刚碰到尖端 = 1 级，到金属最顶端 = 8 级</b>，
+      低于尖端就是缺水（0 级）。固件不是读数字电平，而是直接读 <code>DO</code> 引脚的<b>模拟电压</b>，
+      浸得越深电压越高，用它分档。
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:22%">等级</th>
+          <th>DO 引脚电压</th>
+          <th>与上一级的差</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>缺水（0 级）</td><td><b>571 mV</b></td><td>—</td></tr>
+        <tr><td>1 级</td><td><b>601 mV</b></td><td>+30 mV</td></tr>
+        <tr><td>2 级</td><td><b>631 mV</b></td><td>+30 mV</td></tr>
+        <tr><td>3 级</td><td><b>649 mV</b></td><td>+18 mV</td></tr>
+        <tr><td>4 级</td><td><b>665 mV</b></td><td>+16 mV</td></tr>
+        <tr><td>5 级</td><td><b>678 mV</b></td><td>+13 mV</td></tr>
+        <tr><td>6 级</td><td><b>687 mV</b></td><td>+9 mV</td></tr>
+        <tr><td>7 级</td><td><b>706 mV</b></td><td>+19 mV</td></tr>
+        <tr><td>8 级</td><td><b>725 mV</b></td><td>+19 mV</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note warn">
+      <b>级差不等距。</b> 前两级各 30mV，中间压到 9mV，最后两级又回到 19mV。
+      所以固件不用等距阈值，而是给每一级单独存一个电压点，<b>分界点取相邻两级的中点</b>，
+      跨级再带 2mV 迟滞 —— 这样即使间距不均也不会误跳。
+    </div>
+
+    <div class="note">
+      <b>8 级是物理上限，不是"还有余量"。</b> 水面到金属最顶端时，整根金属都泡在水里，电阻最小，
+      725mV 就是这块探针能读到的最大值。再往上（水面碰到没绝缘的压接处）会跳到 800mV 以上 ——
+      那不是量程更大，是多了一条并联导电通路，读数不可信。<b>接线处务必用热缩管包住、保持干燥。</b>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <p style="font-size:14px;color:#475569;margin-bottom:12px">
+      <b>怎么重新标定：</b>打开网页「<b>8 级水位标定</b>」卡片 ——
+      把水面停在某一级横线上，<b>等 10 秒</b>让读数稳住，再点对应按钮。九档记完自动启用。
+    </p>
+    <pre style="background:#0f172a;color:#e2e8f0;padding:12px 14px;border-radius:8px;font-size:12.5px;overflow:auto">lv            打印标定表、分界点、当前等级
+lv 3          把当前电压记为第 3 级（0 = 缺水）
+lvclear       恢复出厂标定表</pre>
+    <div class="note">
+      <b>为什么不用数字电平？</b> 这块模块的比较器输出卡在中间电压（570~850mV），
+      远低于 ESP32 判定高电平所需的约 2.5V，所以 <code>digitalRead</code> 永远是 0 ——
+      不管探针放不放在水里。读模拟电压才能拿到真实的分级信息。
+    </div>
+  </div>
+
+  <div class="note">
+    完整的实测数据、曲线分析、分界点表和已知限制见项目根目录 <code>水位等级标定.md</code>；
+    原始采样数据见 <code>水位标定原始数据.csv</code>。
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">14</span>换模块 / 换探针：两点快速校准</h2>
+
+  <div class="card">
+    <p style="font-size:14px;color:#475569;margin-bottom:14px">
+      很多人以为「同型号的模块和探针」插上就能用。<b>不行。</b>下面是真的换了一块模块、
+      一根探针（ESP32 和接法都没动）之后的实测：
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:26%">状态</th>
+          <th>旧模块 + 旧探针</th>
+          <th>新模块 + 新探针</th>
+          <th>差</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>空箱（离水）</td><td>571 mV</td><td><b>566 mV</b></td><td>−5</td></tr>
+        <tr><td>1 级</td><td>601 mV</td><td><b>614 mV</b></td><td>+13</td></tr>
+        <tr><td>8 级（金属顶端）</td><td>725 mV</td><td><b>776 mV</b></td><td><b>+51</b></td></tr>
+        <tr><td>全程跨度</td><td>154 mV</td><td><b>210 mV</b></td><td><b>+56（+36%）</b></td></tr>
+      </tbody>
+    </table>
+
+    <div class="note warn">
+      <b>跨度大了 36%，不是整体平移。</b> 直接沿用旧表，中段会差 <b>1~2 级</b>：
+      水才到 3 级，界面已经报 5 级；水到 6 级就报满了。两端反而准 —— 因为两端本来就是端点。
+    </div>
+
+    <p style="font-size:14px;color:#475569;margin:16px 0 10px">
+      差异主要是一个<b>线性缩放</b>，所以不用重新倒九次水，<b>只量两个端点</b>就够：
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:14%">步骤</th>
+          <th>怎么做</th>
+          <th style="width:26%">点哪里</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>①</b></td>
+          <td>探针离水晾干（擦过要再等 1 分钟），确认「当前 DO 电压」不再往下掉</td>
+          <td>网页「两点快速校准」→ <b>① 记录空箱</b></td>
+        </tr>
+        <tr>
+          <td><b>②</b></td>
+          <td>把水加到<b>金属最顶端</b>，<b>等 2 分钟</b>让读数爬稳，再点</td>
+          <td><b>② 记录满水并重算</b></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="note">
+      <b>为什么满水点要等 2 分钟？</b> 水面到顶后读数还在慢慢往上爬 ——
+      实测 25 秒时 762mV，135 秒才到 778mV，<b>两分钟爬了 16mV</b>。
+      插进去就点，会把满水点记低 15mV，整张表跟着压低，满水时永远差半级。
+    </div>
+
+    <p style="font-size:14px;color:#475569;margin:16px 0 10px">
+      两步点完，表格里九个数立刻按新跨度重算，当前档位跟着跳回正确值。串口等价命令：
+    </p>
+
+    <pre style="background:#0f172a;color:#e2e8f0;padding:12px 14px;border-radius:8px;font-size:12.5px;overflow:auto">lvdry     记录空箱点
+lvfull    记录满水点并立即重算</pre>
+
+    <p style="font-size:13.5px;color:#475569;margin:14px 0 10px">
+      也可以直接把两个数发给设备，不用现场量：
+    </p>
+
+    <pre style="background:#0f172a;color:#e2e8f0;padding:12px 14px;border-radius:8px;font-size:12.5px;overflow:auto">curl "http://waterlevel.local/api/calib?act=lv2p&amp;dry=566&amp;full=776"</pre>
+
+    <table style="margin-top:16px">
+      <thead>
+        <tr><th style="width:44%">情况</th><th>两点够不够</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>换同型号模块 / 探针</td><td>✅ 够，实测误差 &lt; 0.5 级</td></tr>
+        <tr><td>换长度不同的探针</td><td>❌ 曲线形状变了，要九点重标</td></tr>
+        <tr><td>探针结垢、镀层磨损</td><td>⚠️ 先洗，洗完还偏就九点重标</td></tr>
+        <tr><td>想榨到 ±0.3 级以内</td><td>❌ 老老实实九点重标</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note">
+      <b>只记一个点行不行？</b> 不行。只记空箱点等于假设跨度没变，
+      本例跨度从 154 涨到 210，满水时会差 56mV —— 水都到顶了还报 6 级。<b>必须两点。</b>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">15</span>三模式：DO / AO / AODO 怎么选</h2>
+
+  <div class="card">
+    <p style="font-size:14px;color:#475569;margin-bottom:14px">
+      固件 v3.0.0 起，同一份固件里同时存在三种判级模式。接不接 AO 那根线都能用，
+      而且可以随时切换、随时对比。先给结论：<b>日常用 DO + 两点校准就够了；AO 和 AODO 是拿来验证和互检的。</b>
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:16%">模式</th>
+          <th style="width:22%">用哪根线</th>
+          <th>适合什么场景</th>
+          <th style="width:18%">要不要标定</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>DO 模式</b></td>
+          <td>只接 DO → GPIO4</td>
+          <td>日常使用。抗噪最好，两点校准后误差 0~1 级</td>
+          <td>两点或九点</td>
+        </tr>
+        <tr>
+          <td><b>AO 模式</b></td>
+          <td>只接 AO → GPIO5</td>
+          <td>想拿连续电压自己算水位、或模块的 DO 电位器坏了当备胎</td>
+          <td>必须九点，且要单独标</td>
+        </tr>
+        <tr>
+          <td><b>AODO 模式</b></td>
+          <td>DO + AO 都接</td>
+          <td>验证探针/模块有没有坏；水面特别抖的缸；做硬件对比实验</td>
+          <td>两张表都要标</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="note warn">
+      <b>不接 AO 也能用 AODO 吗？</b> 不能。AODO 需要两张表都有数据，
+      缺一张会自动退化成只有一张表在判，界面上会提示。
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-bottom:12px">AODO 是怎么算的</h3>
+
+    <p style="font-size:13.5px;color:#475569;margin-bottom:12px">
+      两路各按自己的表判一次等级，然后取平均：
+    </p>
+
+    <pre style="background:#0f172a;color:#e2e8f0;padding:12px 14px;border-radius:8px;font-size:12.5px;overflow:auto">融合等级 = (DO 等级 + AO 等级 + 1) / 2      // 整数四舍五入</pre>
+
+    <p style="font-size:13.5px;color:#475569;margin:14px 0 10px">
+      比如 DO 判 5 级、AO 判 6 级 → 融合 6 级（5.5 向上取）。
+      另外 AODO <b>不用电压迟滞</b>，改用「连续两次结果一致才切级」，
+      这样水面轻轻晃一下不会跟着跳。
+    </p>
+
+    <div class="note">
+      <b>为什么不用平均电压？</b> DO 和 AO 的量纲完全不同（一个跨度 150 mV，一个 1000 mV），
+      电压直接平均没有物理意义。平均「等级」才有意义。
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-bottom:12px">怎么切模式</h3>
+
+    <p style="font-size:13.5px;color:#475569;margin-bottom:10px">
+      <b>界面</b>：「8 级水位标定」卡片里有四个按钮 ——
+      <code>DO 模式</code> <code>AO 模式</code> <code>AODO 模式</code> <code>自动</code>。
+      点前三个就是手动锁定，点「自动」交回固件判断。
+    </p>
+
+    <p style="font-size:13.5px;color:#475569;margin:14px 0 10px">
+      <b>串口</b>：
+    </p>
+
+    <pre style="background:#0f172a;color:#e2e8f0;padding:12px 14px;border-radius:8px;font-size:12.5px;overflow:auto">lvsrc 0       切 DO
+lvsrc 1       切 AO
+lvsrc 2       切 AODO
+lvsrc auto    交回自动识别</pre>
+
+    <table style="margin-top:16px">
+      <thead>
+        <tr><th style="width:46%">自动识别的情况</th><th>会选哪个模式</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>没接 AO</td><td><b>DO</b></td></tr>
+        <tr><td>接了 AO，两张表都标好了</td><td><b>AODO</b></td></tr>
+        <tr><td>接了 AO，只标了 AO 表</td><td><b>AO</b></td></tr>
+        <tr><td>接了 AO，只标了 DO 表</td><td><b>DO</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-bottom:12px">标定：一次浇水喂满两张表</h3>
+
+    <p style="font-size:13.5px;color:#475569;margin-bottom:12px">
+      这是 v3.0.0 最省事的一点：点一次「3 级」，固件<b>同时</b>记下 DO 和 AO 两个读数，
+      分别写进各自那张表。
+    </p>
+
+    <div class="note">
+      <b>为什么要同时记？</b> 分开浇两遍水，探针的浸润状态、水温、水面位置全都变了，
+      两张表就不是同一个条件下量的，AODO 的对比也就失去意义了。
+    </div>
+
+    <p style="font-size:13.5px;color:#475569;margin:14px 0 10px">
+      两点快速校准（第 14 节那个）<b>只改 DO 表</b>。因为它是按 DO 的曲线形状等比缩放的，
+      AO 的曲线形状不一样，套上去只会更差。AO 表必须老老实实九点标一遍。
+    </p>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-bottom:12px">三模式实测流程（做对比实验用）</h3>
+
+    <p style="font-size:13.5px;color:#475569;margin-bottom:10px">
+      关键是：<b>水位不要动，只切模式</b>。这样摆位误差被彻底排除，剩下的差异纯粹来自判级方式本身。
+    </p>
+
+    <table>
+      <thead>
+        <tr><th style="width:10%">步骤</th><th>做什么</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>DO 和 AO 都接好，确认界面显示「AO 引脚 已启用」</td></tr>
+        <tr><td>2</td><td>串口 <code>lvclear</code> 恢复 DO 出厂表，<code>lvclearao</code> 清空 AO 表</td></tr>
+        <tr><td>3</td><td>切 <b>DO 模式</b>，开始记录：<code>python tools/monitor.py DO.csv 1200 0.25 "DO-第1套"</code></td></tr>
+        <tr><td>4</td><td>从缺水开始逐级加到 8 级，每级停 10 秒以上，<b>每级到位后按一次标定按钮</b></td></tr>
+        <tr><td>5</td><td>8 级停稳后，切 <b>AO 模式</b>，水位不动，再记 2 分钟</td></tr>
+        <tr><td>6</td><td>再切 <b>AODO 模式</b>，水位不动，再记 2 分钟</td></tr>
+        <tr><td>7</td><td>换第 2 套硬件，重复 2~6</td></tr>
+      </tbody>
+    </table>
+
+    <p style="font-size:13.5px;color:#475569;margin:14px 0 10px">
+      记录的 CSV 每行都带 <code>mode</code> 列，中途切模式不用停脚本，事后按 <code>mode</code> 分组就是三组对比数据。
+      界面上的曲线卡片右上角也有「导出 CSV」，可以导出最近 60 秒连模式一起带走。
+    </p>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-bottom:12px">AODO 唯一确定更强的场景：探针坏了</h3>
+
+    <p style="font-size:13.5px;color:#475569;margin-bottom:12px">
+      DO 和 AO 取的是模块内部<b>不同的节点</b>。探针接触不良时，两路的偏移量不一定相同 ——
+      界面上的「三路判定」会显示成 <code>DO 5 · AO 7 · 融合 6（差 2 级）</code>，
+      并且弹出红色告警。
+    </p>
+
+    <table>
+      <thead>
+        <tr><th style="width:44%">现象</th><th>说明</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>两路差 ≤ 1 级</td><td>正常，不用管</td></tr>
+        <tr><td>两路差 ≥ 2 级，持续 30 秒以上</td><td>探针接触不良 / 线松了 / 模块快坏了</td></tr>
+        <tr><td>两路差 ≥ 2 级，只有一两秒</td><td>水面在晃，正常</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note warn">
+      <b>注意：AODO 不能提升换硬件后的免校准精度。</b> 实测两路的系统性偏差是<b>同方向、同幅度</b>的
+      （都是 ±3 级），取平均消不掉。想免校准准确，只有「DO + 两点快速校准」这一条路。
+    </div>
+  </div>
+
+  <h2><span class="num">16</span>换硬件不用重标九点：部分标定与自动端点（v3.1.0）</h2>
+
+  <div class="card">
+    <p style="font-size:14px;color:#475569;margin-bottom:14px">
+      v3.1.0 换掉了标定模板 —— 原来是「拿第 1 套硬件的曲线形状套所有人」，
+      现在是<b>四套硬件实测曲线的中位形状</b>。好处很直接：四套硬件各自做两点校准后，
+      误差从 <code>0 / +1 / +2 / +1</code> 变成 <code>−1 / −1 / +1 / +1</code>，
+      <b>全部进 ±1 级</b>。有了这条「谁都不偏」的模板，就可以只标两三个点，剩下的让它自己算。
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:26%">你换硬件后的目标</th>
+          <th style="width:38%">怎么做</th>
+          <th>预期误差</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>先看看能不能用</td>
+          <td>什么都不做，直接上电看</td>
+          <td>±2 级</td>
+        </tr>
+        <tr>
+          <td>要准，但不想点按钮</td>
+          <td>让水在<b>最低</b>和<b>最高</b>各停 30 秒（自动端点）</td>
+          <td>±1 级</td>
+        </tr>
+        <tr>
+          <td>要准，也愿意点三下</td>
+          <td>点「开始新校准」→ 标 <b>缺水 / 8 级 / 中间任一级</b></td>
+          <td>±1 级</td>
+        </tr>
+        <tr>
+          <td>换了不同型号模块或不同探针</td>
+          <td>九点全标（缺水 + 1~8 级逐个点）</td>
+          <td>±0.5 级</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-bottom:12px">方法一：部分标定（点三下就够）</h3>
+
+    <table>
+      <thead>
+        <tr><th style="width:10%">步骤</th><th>做什么</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>点 <b>开始新校准</b> —— 所有「实测」标记清零，旧表失效，界面提示重新标定</td></tr>
+        <tr><td>2</td><td>探针离水（空箱 / 水放干），等读数稳定，点 <b>缺水</b></td></tr>
+        <tr><td>3</td><td>加水到最上面那条线（8 级），等 10 秒，点 <b>8 级</b></td></tr>
+        <tr><td>4</td><td>（可选，想更准）水面停在中间某一级，点对应的 <b>n 级</b></td></tr>
+      </tbody>
+    </table>
+
+    <p style="font-size:13.5px;color:#475569;margin:14px 0 10px">
+      标完第 3 步就已经能用了 —— 中间 1~7 级是按模板形状插值出来的。
+      表格右边新加的「<b>来源</b>」列会如实告诉你每一级是 <b style="color:#15803d">实测</b> 还是
+      <b style="color:#64748b">推算</b>。加第 4 步（标一个中间级）的意义是：如果这套硬件的曲线中段
+      和模板偏得多，中间那个点会把误差压下来。
+    </p>
+
+    <div class="note">
+      <b>为什么两点就够？</b> 同一型号的模块 + 同样的探针，曲线<b>形状</b>差异远小于<b>量程</b>差异。
+      四套实测的跨度在 154~210 mV 之间（差 36%），但归一化之后各级的相对位置只差 0.1~0.2 个跨度。
+      所以「量程用两点实测、形状用模板套」是划算的。
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-bottom:12px">方法二：自动端点（连按钮都不用点）</h3>
+
+    <p style="font-size:13.5px;color:#475569;margin-bottom:12px">
+      固件一直在后台看电压：<b>每 30 秒结算一次，这 30 秒里电压波动不超过 10 mV，就认为「水位停住了」</b>，
+      把这段的平均电压记进「见过的最低 / 最高」。等你把水放到最低、又加到最高，
+      两个端点就齐了，固件自己重算整张表并写进 Flash。
+    </p>
+
+    <table>
+      <thead>
+        <tr><th style="width:34%">界面上的显示</th><th>含义</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>观测到的最低 / 最高：还没观测到</td><td>还没出现过「停住 30 秒」的水位</td></tr>
+        <tr><td>观测到的最低 563 mV</td><td>见过的最低稳定电压，通常是缺水</td></tr>
+        <tr><td><b>用观测端点校准</b>（按钮亮起）</td><td>两个端点都齐了，跨度够大，可以手动触发一次重算</td></tr>
+        <tr><td><b>自动端点：开 / 关</b></td><td>开着就自动重算；不想让它动表就关掉</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note warn">
+      <b>它很保守，宁可不动作。</b> 只有当「观测跨度 ≥ 当前表跨度的 90%」时才会真的重算。
+      这是为了防止「水从来没加到满，6 级被当成 8 级」——那样整张表会被压扁，反而更糟。
+      所以如果你只想加半缸水试试，它不会动表，这是正常的。
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-bottom:12px">新增的告警：接线断开</h3>
+
+    <p style="font-size:13.5px;color:#475569;margin-bottom:12px">
+      拔模块、线松了的时候，ADC 引脚悬空会读到 <code>0 mV</code> 或 <code>3300 mV</code>。
+      v3.1.0 之前这会被当成「水位突变」，还会误触发「两路不一致」告警 ——
+      实测第 4 套数据里就出现过 20 次假警报，全在拔插头那几秒。
+    </p>
+
+    <table>
+      <thead>
+        <tr><th style="width:40%">现象</th><th>说明</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>任一通道 &lt; 50 mV 或 &gt; 3200 mV</td><td>判定为接线断开：保持上次水位状态，不报警、不判级</td></tr>
+        <tr><td>界面出现红色「接线断开」</td><td>检查探针线、模块 VCC/GND</td></tr>
+        <tr><td>「两路不一致」不再出现</td><td>悬空期间互检被抑制，这是对的</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-bottom:12px">串口 / HTTP 也能做同样的事</h3>
+
+    <table>
+      <thead>
+        <tr><th style="width:34%">命令</th><th>作用</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>lvmark</code></td><td>开始新校准：标记清零、表失效（等于点「开始新校准」）</td></tr>
+        <tr><td><code>lv 0</code> … <code>lv 8</code></td><td>把当前电压记为该级的实测点，并自动补全其余级</td></tr>
+        <tr><td><code>lvobs</code></td><td>用观测到的端点重算整张表</td></tr>
+        <tr><td><code>lvautoep 0</code> / <code>lvautoep 1</code></td><td>关 / 开自动端点校准</td></tr>
+        <tr><td><code>lv</code></td><td>打印整张表 + 每一级是实测还是推算</td></tr>
+      </tbody>
+    </table>
+
+    <p style="font-size:13.5px;color:#475569;margin-top:14px">
+      对应的 HTTP 动作：<code>/api/action?act=lvmark</code>、<code>act=lvobs</code>、
+      <code>act=lvautoep&amp;on=1</code>、<code>act=lv&amp;n=5</code>。
+    </p>
+  </div>
+</section>
+
+<footer>
+  鱼缸水位检测器 · 实物接线图文教程 v1.7<br>
+  ESP32-S3 SuperMini + HW-103 模块 + HW-080 探针 · 3 根杜邦线 · 无需焊接<br>
+  <span style="opacity:.75">器件照片来源：ESP32-S3 Super Mini 板卡图 © espboards.dev (CC BY-NC 4.0)；LM393 模块照片 © components101.com；SuperMini 实拍 © nologo.tech</span>
+</footer>
+
+</div>
+</body>
+</html>
