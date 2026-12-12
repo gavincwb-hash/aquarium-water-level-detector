@@ -26,3 +26,28 @@ __pycache__/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# 亚马逊评论草稿（个人文件，不发布）
+amazon_review.txt
+
+# 实测 CSV 数据与标定快照（本地保留，不发布）
+水位*.csv
+记录_set*.csv
+*.meta.json
+
+# 界面截图（本地保留，不发布）
+界面截图-*.png
+
+# 旧固件（只发布最新版 v3.3.0）
+firmware_v*.bin
+!firmware_v3.3.0.bin
+
+# assets：只保留教程里引用的 7 张图，其余原图与生成脚本不发布
+assets/*
+!assets/esp32s3_supermini.jpg
+!assets/lm393_annot.png
+!assets/pot_zoom.png
+!assets/probe_kit.jpg
+!assets/wiring_optionA_alwayson.png
+!assets/wiring_optionB_switched.png
+!assets/wiring_photo.png
