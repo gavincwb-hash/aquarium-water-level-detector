@@ -131,7 +131,7 @@ http://waterlevel.local
 │   ├── analyze.py            # 三模式对比 / 跨硬件免校准误差分析
 │   └── 开始记录.bat          # Windows 双击启动记录
 ├── assets/                   # 接线图、器件照片与生成脚本
-├── firmware_v*.bin           # 各版本固件（最新为 v3.3.0）
+├── firmware_v3.3.0.bin       # 当前固件（Only the latest release is published）
 ├── 接线教程.html             # 16 节图文接线与调试教程
 ├── 水位等级标定.md           # 14 节标定原理与四套硬件实测分析
 ├── 两种供电方案.md           # 常电 vs 间歇供电

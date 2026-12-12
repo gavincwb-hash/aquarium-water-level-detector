@@ -132,7 +132,7 @@ Measured findings: **AODO fusion is not more accurate than a single channel**; A
 │   ├── analyze.py            # Three-mode comparison / cross-board error analysis
 │   └── 开始记录.bat          # Windows double-click logger launcher
 ├── assets/                   # Wiring diagrams, part photos, generator scripts
-├── firmware_v*.bin           # Firmware releases (latest v3.3.0)
+├── firmware_v3.3.0.bin       # Current firmware (only latest release published)
 ├── 接线教程.html             # 16-section wiring and debugging tutorial (Chinese)
 ├── 水位等级标定.md           # 14-section calibration theory and four-board analysis (Chinese)
 ├── 两种供电方案.md           # Always-on vs switched power (Chinese)
