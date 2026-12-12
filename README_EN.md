@@ -1,4 +1,12 @@
+<div align="center">
+
 # Aquarium 8-Level Water Level Detector
+
+### <span style="color:#e53935;font-size:1.4em">⚠️ This entire project was created by an AI Agent ⚠️</span>
+
+> Firmware, web console, wiring diagrams and all documentation were generated and maintained by an AI Agent.
+
+</div>
 
 > [中文](README.md)
 

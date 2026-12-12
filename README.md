@@ -1,4 +1,12 @@
+<div align="center">
+
 # 鱼缸 8 级水位检测器
+
+### <span style="color:#e53935;font-size:1.4em">⚠️ 本项目全部由 AI Agent 创建 ⚠️</span>
+
+> 从固件代码、Web 控制台、接线图到全部文档，均由 AI Agent 自动生成与维护。
+
+</div>
 
 > [English](README_EN.md)
 
